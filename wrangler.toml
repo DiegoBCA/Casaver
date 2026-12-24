@@ -1,0 +1,10 @@
+name = "casaver"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-10-01"
+
+# Descomenta y coloca tu database_id tras ejecutar:
+# npx wrangler d1 create casaver-orders
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "casaver-orders"
+# database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

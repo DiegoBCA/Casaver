@@ -1,0 +1,20 @@
+# Variables locales para `npx wrangler pages dev dist`
+# Copia este archivo a `.dev.vars` (ignorado por Git) y coloca tus credenciales reales.
+
+MERCADOPAGO_ACCESS_TOKEN=APP_USR-xxxx
+MERCADOPAGO_WEBHOOK_SECRET=xxxx
+MERCADOPAGO_USE_SANDBOX=true
+APP_BASE_URL=http://localhost:8788
+
+RESEND_API_KEY=re_xxxx
+EMAIL_FROM=Casa Verum <pedidos@casaverum.com.mx>
+MERCHANT_NOTIFICATION_EMAIL=contacto@casaverum.com.mx
+ORDER_NOTIFICATION_WEBHOOK_URL=
+
+BANK_NAME=BBVA México
+BANK_BENEFICIARY=Casa Verum S.A. de C.V.
+BANK_CLABE=012180001234567890
+
+# Panel Administrativo (/admin)
+ADMIN_PASSWORD=cambia-esta-contrasena-segura
+ADMIN_SESSION_SECRET=genera-una-llave-larga-aleatoria

@@ -25,7 +25,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section className="relative py-24 lg:py-32 bg-white">
+    <section className="relative py-16 sm:py-24 lg:py-32 bg-white">
       <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
         
         <motion.div 
@@ -60,7 +60,7 @@ export default function FAQ() {
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full flex items-center justify-between p-6 sm:p-8 text-left focus:outline-none"
+                  className="w-full flex items-center justify-between p-5 sm:p-8 text-left focus:outline-none min-h-[56px]"
                 >
                   <span className="font-serif text-lg sm:text-xl text-[#1a1a1a] pr-4">
                     {faq.question}

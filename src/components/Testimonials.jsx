@@ -21,7 +21,7 @@ const REVIEWS = [
 
 export default function Testimonials() {
   return (
-    <section className="py-24 lg:py-32 bg-[#faf9f6]">
+    <section className="py-16 sm:py-24 lg:py-32 bg-[#faf9f6]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <motion.div 
           className="text-center mb-16"

@@ -30,7 +30,7 @@ const VALUES = [
 
 export default function BrandValues() {
   return (
-    <section id="esencia" className="relative w-full bg-[#fcfbf9] py-24 lg:py-32 z-10 border-y border-[var(--color-dorado)]/15">
+    <section className="relative w-full bg-[#fcfbf9] py-16 sm:py-24 lg:py-32 z-10 border-y border-[var(--color-dorado)]/15">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
           

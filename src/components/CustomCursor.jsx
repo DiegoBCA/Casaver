@@ -7,7 +7,9 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
  * Changes size on hover over interactive elements.
  */
 export default function CustomCursor() {
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches
+  );
   const [cursorVariant, setCursorVariant] = useState('default');
 
   const mouseX = useMotionValue(-100);
@@ -18,10 +20,15 @@ export default function CustomCursor() {
   const ringY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
-    // Only show on devices with a fine pointer (desktop/laptop)
     const mql = window.matchMedia('(pointer: fine)');
-    setIsDesktop(mql.matches);
-    if (!mql.matches) return;
+    const handlePointerChange = (e) => {
+      setIsDesktop(e.matches);
+    };
+    mql.addEventListener('change', handlePointerChange);
+
+    if (!mql.matches) {
+      return () => mql.removeEventListener('change', handlePointerChange);
+    }
 
     const moveCursor = (e) => {
       mouseX.set(e.clientX);
@@ -47,6 +54,7 @@ export default function CustomCursor() {
     document.addEventListener('mouseout', handleMouseOut);
 
     return () => {
+      mql.removeEventListener('change', handlePointerChange);
       window.removeEventListener('mousemove', moveCursor);
       document.removeEventListener('mouseover', handleMouseOver);
       document.removeEventListener('mouseout', handleMouseOut);

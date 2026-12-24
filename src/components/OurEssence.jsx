@@ -4,7 +4,7 @@ const LUXURY_EASE = [0.16, 1, 0.3, 1];
 
 export default function OurEssence() {
   return (
-    <section className="relative py-24 lg:py-32 bg-white overflow-hidden" id="esencia">
+    <section className="relative py-16 sm:py-24 lg:py-32 bg-white overflow-hidden" id="esencia">
       {/* Background accents */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[var(--color-madera-light)]/5 rounded-full blur-[100px] pointer-events-none" />
       

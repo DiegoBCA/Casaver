@@ -1,25 +1,20 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import horizontalBranch from '../assets/horizontal_branch.png';
-import { useEffect, useState } from 'react';
+
+const MYSTICAL_PARTICLES = Array.from({ length: 25 }).map((_, i) => ({
+  id: i,
+  x: Math.random() * 100,
+  y: Math.random() * 100,
+  size: Math.random() * 3 + 1,
+  duration: Math.random() * 10 + 10,
+  delay: Math.random() * 5,
+}));
 
 // Floating particles for that magical/esoteric touch
 function MysticalParticles() {
-  const [particles, setParticles] = useState([]);
-  useEffect(() => {
-    const newParticles = Array.from({ length: 25 }).map((_, i) => ({
-      id: i,
-      x: Math.random() * 100, // vw
-      y: Math.random() * 100, // vh
-      size: Math.random() * 3 + 1,
-      duration: Math.random() * 10 + 10,
-      delay: Math.random() * 5,
-    }));
-    setParticles(newParticles);
-  }, []);
-
   return (
     <div className="absolute inset-0 pointer-events-none z-[-1] overflow-hidden opacity-50">
-      {particles.map((p) => (
+      {MYSTICAL_PARTICLES.map((p) => (
         <motion.div
           key={p.id}
           className="absolute rounded-full bg-[var(--color-dorado)] blur-[1px]"
@@ -54,42 +49,42 @@ export default function Vines() {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[0] overflow-hidden">
-      
+
       {/* ── Mystical Floating Dust/Fireflies ── */}
       <MysticalParticles />
 
       <div className="absolute inset-0 mix-blend-multiply opacity-50">
         {/* ── LEFT HORIZONTAL BRANCH ── */}
-        <motion.div 
+        <motion.div
           className="absolute top-[10%] left-[-5%] w-[45vw] max-w-[500px]"
           style={{ y: yParallax }}
         >
           <motion.div
             className="w-full h-full origin-left"
             animate={{ rotate: [0, 2, 0], y: [0, 8, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <img 
-              src={horizontalBranch} 
-              alt="" 
+            <img
+              src={horizontalBranch}
+              alt=""
               className="w-full h-auto object-contain opacity-90"
             />
           </motion.div>
         </motion.div>
 
         {/* ── RIGHT HORIZONTAL BRANCH ── */}
-        <motion.div 
+        <motion.div
           className="absolute top-[40%] right-[-5%] w-[40vw] max-w-[450px]"
           style={{ y: yParallax }}
         >
           <motion.div
             className="w-full h-full origin-right"
             animate={{ rotate: [0, -2, 0], y: [0, -8, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <img 
-              src={horizontalBranch} 
-              alt="" 
+            <img
+              src={horizontalBranch}
+              alt=""
               className="w-full h-auto object-contain opacity-90 scale-x-[-1]"
             />
           </motion.div>

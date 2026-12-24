@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Sparkle, Leaf } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 
@@ -103,53 +103,6 @@ function AnimatedTitle({ text, className }) {
   );
 }
 
-/* ─── Magnetic Button Component ─── */
-function MagneticButton({ children, href, className, variants, custom }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const springX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });
-  const springY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left - width / 2;
-    const mouseY = e.clientY - rect.top - height / 2;
-    x.set(mouseX * 0.4);
-    y.set(mouseY * 0.4);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      variants={variants}
-      custom={custom}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-    >
-      <motion.a
-        href={href}
-        className={className}
-        style={{ x: springX, y: springY }}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        transition={{ duration: 0.4, ease: LUXURY_EASE }}
-      >
-        {children}
-      </motion.a>
-    </motion.div>
-  );
-}
-
 /* ─── Main Hero Component ─── */
 export default function Hero() {
   const { scrollYProgress } = useScroll();
@@ -163,7 +116,7 @@ export default function Hero() {
   const linesY = useTransform(scrollYProgress, [0, 0.3], [0, -120]);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
 
       {/* ── Ambient decorative elements (parallax layer: slow) ── */}
       <motion.div style={{ y: orbY1 }} className="absolute inset-0 pointer-events-none">
@@ -231,7 +184,7 @@ export default function Hero() {
 
       {/* ── Main Content (parallax: scale + blur on scroll) ── */}
       <motion.div 
-        className="relative z-10 text-center max-w-5xl mx-auto px-6 sm:px-8 py-32 lg:py-40"
+        className="relative z-10 text-center max-w-5xl mx-auto px-6 sm:px-8 py-24 sm:py-32 lg:py-40"
         style={{ 
           opacity: heroOpacity, 
           scale: heroScale,
@@ -283,9 +236,9 @@ export default function Hero() {
         <AnimatedTitle
           text={"El Ritual de\n tu Naturaleza"}
           className="
-            font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem]
+            font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem]
             font-light text-natura leading-[1.05] tracking-tight
-            mb-8 lg:mb-10
+            mb-6 sm:mb-8 lg:mb-10
           "
         />
 
@@ -340,7 +293,7 @@ export default function Hero() {
             className="
               relative
               inline-flex items-center justify-center
-              px-12 py-5 bg-[#1C1C1C] text-white
+              min-h-[48px] px-10 sm:px-12 py-4 sm:py-5 bg-[#1C1C1C] text-white
               font-sans text-[11px] font-light tracking-[0.25em] uppercase
               border border-[var(--color-dorado)]/30
               hover:border-[var(--color-dorado)]/60
@@ -362,7 +315,7 @@ export default function Hero() {
 
         {/* ── Scroll cue ── */}
         <motion.div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5"
+          className="hidden sm:flex absolute bottom-10 left-1/2 -translate-x-1/2 flex-col items-center gap-2.5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.4, duration: 1 }}

@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { Bag, List, X } from '@phosphor-icons/react';
 import logo from '../assets/logo.png';
 import { useCart } from '../context/CartContext';
 import CartModal from './CartModal';
 import Footer from './Footer';
+import BotanicalAIChatbot from './BotanicalAIChatbot';
+import { scrollToElement, scrollToTop } from '../utils/scrollController';
+
+const ALLOWED_SECTION_IDS = new Set(['colecciones', 'rituales', 'esencia', 'tisanas']);
 
 /**
  * Layout — Main application wrapper
@@ -14,36 +18,33 @@ import Footer from './Footer';
 export default function Layout({ children }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { scrollY } = useScroll();
   const location = useLocation();
-
-  // Gold accent line width based on scroll
-  const goldLineWidth = useTransform(scrollY, [0, 300], ['0%', '100%']);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    
-    // Handle anchor scrolling
+
+    let hashTimerId = null;
     if (location.hash) {
-      setTimeout(() => {
-        const el = document.getElementById(location.hash.substring(1));
-        if (el) {
-          if (window.lenis) {
-            window.lenis.scrollTo(el, { offset: -80 });
-          } else {
-            el.scrollIntoView({ behavior: 'smooth' });
+      const candidate = location.hash.substring(1);
+      if (ALLOWED_SECTION_IDS.has(candidate)) {
+        hashTimerId = setTimeout(() => {
+          const el = document.getElementById(candidate);
+          if (el) {
+            scrollToElement(el, { offset: -80 });
           }
-        }
-      }, 100);
+        }, 100);
+      }
     } else if (location.pathname === '/') {
-      if (window.lenis) window.lenis.scrollTo(0, { immediate: true });
-      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      scrollToTop({ immediate: true });
     }
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (hashTimerId) clearTimeout(hashTimerId);
+    };
   }, [location.pathname, location.hash]);
 
   const navLinks = [
@@ -53,6 +54,15 @@ export default function Layout({ children }) {
     { label: 'Rituales', href: '/#rituales' },
   ];
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <div className="relative min-h-screen bg-white">
       {/* ═══════════════ NAVBAR (Meet Cleo "Floating Pill" Style) ═══════════════ */}
@@ -61,8 +71,8 @@ export default function Layout({ children }) {
         animate={{ y: 0, x: '-50%' }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className={`
-          fixed top-4 sm:top-6 left-1/2 z-50
-          w-[calc(100%-2rem)] max-w-5xl rounded-full
+          fixed top-3 sm:top-6 left-1/2 z-50
+          w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-5xl rounded-full
           border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
           ${isScrolled
             ? 'glass-strong shadow-[0_8px_32px_rgba(0,0,0,0.1)] border-[var(--color-dorado)]/20'
@@ -70,7 +80,7 @@ export default function Layout({ children }) {
           }
         `}
       >
-        <nav className="px-6 sm:px-8">
+        <nav className="px-4 sm:px-8">
           <div className="flex items-center justify-between h-12 sm:h-14 lg:h-14">
 
             {/* ─── Left: Navigation Links (Desktop) ─── */}
@@ -85,7 +95,7 @@ export default function Layout({ children }) {
             {/* ─── Mobile hamburger ─── */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-natura hover:text-natura-light transition-colors duration-300"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-natura hover:text-natura-light transition-colors duration-300"
               aria-label="Menú de navegación"
               id="mobile-menu-toggle"
             >
@@ -123,7 +133,7 @@ export default function Layout({ children }) {
               <motion.img
                 src={logo}
                 alt="Casa Verum — Productos Naturales Puros y Auténticos"
-                className="h-12 sm:h-14 lg:h-16 w-auto object-contain drop-shadow-sm mix-blend-multiply"
+                className="h-10 sm:h-14 lg:h-16 w-auto object-contain drop-shadow-sm mix-blend-multiply"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -184,7 +194,7 @@ export default function Layout({ children }) {
                 bg-white/95 backdrop-blur-xl
                 shadow-[var(--shadow-elevated)]
                 flex flex-col
-                pt-28 px-8 pb-10
+                pt-24 px-7 pb-[calc(2.5rem+env(safe-area-inset-bottom))]
               "
             >
               {/* Nav Links */}
@@ -206,17 +216,12 @@ export default function Layout({ children }) {
                         setMobileMenuOpen(false);
                         if (link.href.includes('#')) {
                           const hash = link.href.split('#')[1];
-                          if (location.pathname === '/') {
+                          if (location.pathname === '/' && ALLOWED_SECTION_IDS.has(hash)) {
                             e.preventDefault();
                             setTimeout(() => {
                               const el = document.getElementById(hash);
                               if (el) {
-                                if (window.lenis) {
-                                  window.lenis.scrollTo(el, { offset: -80 });
-                                } else {
-                                  const top = el.getBoundingClientRect().top + window.scrollY - 80;
-                                  window.scrollTo({ top, behavior: 'smooth' });
-                                }
+                                scrollToElement(el, { offset: -80 });
                                 window.history.pushState(null, '', `#${hash}`);
                               }
                             }, 100);
@@ -262,6 +267,9 @@ export default function Layout({ children }) {
 
       {/* Cart Modal Slide-over */}
       <CartModal />
+
+      {/* AI Botanical Alchemist Concierge Chatbot */}
+      <BotanicalAIChatbot />
     </div>
   );
 }
@@ -300,16 +308,16 @@ function SideNavigation() {
                 if (section.id !== '#') {
                   e.preventDefault();
                   const hash = section.id.substring(1);
-                  const el = document.getElementById(hash);
-                  if (el) {
-                    if (window.lenis) window.lenis.scrollTo(el, { offset: -80 });
-                    else el.scrollIntoView({ behavior: 'smooth' });
-                    window.history.pushState(null, '', `#${hash}`);
+                  if (ALLOWED_SECTION_IDS.has(hash)) {
+                    const el = document.getElementById(hash);
+                    if (el) {
+                      scrollToElement(el, { offset: -80 });
+                      window.history.pushState(null, '', `#${hash}`);
+                    }
                   }
                 } else {
                   e.preventDefault();
-                  if (window.lenis) window.lenis.scrollTo(0, { immediate: false });
-                  else window.scrollTo({ top: 0, behavior: 'smooth' });
+                  scrollToTop({ immediate: false });
                   window.history.pushState(null, '', '/');
                 }
               }}
@@ -347,17 +355,11 @@ function NavLink({ href, children }) {
   const handleClick = (e) => {
     if (href.includes('#')) {
       const hash = href.split('#')[1];
-      // Si estamos en la página principal, scrollear manualmente
-      if (location.pathname === '/') {
+      if (location.pathname === '/' && ALLOWED_SECTION_IDS.has(hash)) {
         e.preventDefault();
         const el = document.getElementById(hash);
         if (el) {
-          if (window.lenis) {
-            window.lenis.scrollTo(el, { offset: -80 });
-          } else {
-            const top = el.getBoundingClientRect().top + window.scrollY - 80;
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
+          scrollToElement(el, { offset: -80 });
           window.history.pushState(null, '', `#${hash}`);
         }
       }
@@ -401,7 +403,7 @@ function CartButton() {
   return (
     <motion.button
       className="
-        relative p-2.5
+        relative min-w-[44px] min-h-[44px] flex items-center justify-center
         text-natura/60 hover:text-natura
         transition-colors duration-300
       "

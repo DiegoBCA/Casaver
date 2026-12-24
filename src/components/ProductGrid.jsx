@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Sparkle } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import ProductCard from './ProductCard';
-import { products } from '../data/products';
+import { useCatalog } from '../context/CatalogContext';
 
 /**
  * ProductGrid — Curated product showcase grid.
@@ -60,10 +60,11 @@ const cardRevealRight = {
 };
 
 export default function ProductGrid() {
+  const { products } = useCatalog();
   return (
     <section
       id="rituales"
-      className="relative py-24 sm:py-32 lg:py-40 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-40 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
 
@@ -107,10 +108,10 @@ export default function ProductGrid() {
         </motion.div>
 
         {/* ── Product Grid (Stagger Cascade) ── */}
-        <motion.div 
+        <motion.div
           className="
-            grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4
-            gap-x-5 gap-y-12 sm:gap-x-6 sm:gap-y-14 lg:gap-x-7 lg:gap-y-16
+            grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4
+            gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-14 lg:gap-x-7 lg:gap-y-16
           "
           variants={gridContainerVariants}
           initial="hidden"

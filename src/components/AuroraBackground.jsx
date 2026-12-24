@@ -5,6 +5,17 @@ import { motion, useScroll, useTransform } from 'framer-motion';
  * that lives behind all content, giving the page depth and life.
  * Inspired by northern lights + botanical energy fields.
  */
+const AURORA_PARTICLES = Array.from({ length: 20 }).map((_, i) => ({
+  id: i,
+  width: Math.random() * 3 + 1,
+  height: Math.random() * 3 + 1,
+  left: `${Math.random() * 100}%`,
+  top: `${Math.random() * 100}%`,
+  driftY: -(Math.random() * 60 + 20),
+  duration: Math.random() * 6 + 4,
+  delay: Math.random() * 5,
+}));
+
 export default function AuroraBackground() {
   const { scrollYProgress } = useScroll();
   
@@ -74,23 +85,23 @@ export default function AuroraBackground() {
       />
 
       {/* Floating particles — tiny dots of light */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {AURORA_PARTICLES.map((p) => (
         <motion.div
-          key={i}
+          key={p.id}
           className="absolute rounded-full bg-[var(--color-dorado)]"
           style={{
-            width: Math.random() * 3 + 1,
-            height: Math.random() * 3 + 1,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            width: p.width,
+            height: p.height,
+            left: p.left,
+            top: p.top,
           }}
           animate={{
             opacity: [0, 0.15, 0],
-            y: [0, -(Math.random() * 60 + 20), 0],
+            y: [0, p.driftY, 0],
           }}
           transition={{
-            duration: Math.random() * 6 + 4,
-            delay: Math.random() * 5,
+            duration: p.duration,
+            delay: p.delay,
             repeat: Infinity,
             ease: 'easeInOut',
           }}

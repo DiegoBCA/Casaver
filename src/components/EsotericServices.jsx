@@ -129,20 +129,20 @@ const CONSTELLATIONS = [
 ];
 
 /* ─── Constellation Background ─── */
-function ConstellationsBackground() {
-  const ambientStars = Array.from({ length: 80 }).map((_, i) => ({
-    id: i,
-    size: Math.random() * 2 + 0.5,
-    left: `${Math.random() * 100}%`,
-    top: `${Math.random() * 100}%`,
-    duration: Math.random() * 3 + 2,
-    delay: Math.random() * 2,
-  }));
+const AMBIENT_STARS = Array.from({ length: 80 }).map((_, i) => ({
+  id: i,
+  size: Math.random() * 2 + 0.5,
+  left: `${Math.random() * 100}%`,
+  top: `${Math.random() * 100}%`,
+  duration: Math.random() * 3 + 2,
+  delay: Math.random() * 2,
+}));
 
+function ConstellationsBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {/* Ambient background stars */}
-      {ambientStars.map((star) => (
+      {AMBIENT_STARS.map((star) => (
         <motion.div
           key={`bg-${star.id}`}
           className="absolute rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,1)]"
@@ -288,7 +288,7 @@ function SetCard({ set, index }) {
       transition={{ duration: 1, delay: index * 0.15, ease: LUXURY_EASE }}
       onMouseMove={handleMouseMove}
       className="
-        group relative flex flex-col h-[500px] sm:h-[550px] w-full
+        group relative flex flex-col h-[460px] sm:h-[540px] w-full
         bg-white/5 backdrop-blur-md rounded-2xl
         border border-[var(--color-dorado)]/20
         hover:border-[var(--color-dorado)]/50
@@ -352,7 +352,7 @@ function SetCard({ set, index }) {
 /* ─── Main Component ─── */
 export default function EsotericServices() {
   return (
-    <section id="colecciones" className="relative py-32 lg:py-48 bg-[#02040c] overflow-hidden">
+    <section id="colecciones" className="relative py-20 sm:py-28 lg:py-40 bg-[#02040c] overflow-hidden">
       <ConstellationsBackground />
       
       {/* Subtle ambient lighting */}
@@ -385,18 +385,6 @@ export default function EsotericServices() {
             Más allá de la botánica, ofrecemos rituales completos curados por expertos astrólogos. Cada kit elemental está diseñado para equilibrar y potenciar la energía de tu signo zodiacal.
           </p>
         </motion.div>
-
-        <style>
-          {`
-            .hide-scrollbar::-webkit-scrollbar {
-              display: none;
-            }
-            .hide-scrollbar {
-              -ms-overflow-style: none;
-              scrollbar-width: none;
-            }
-          `}
-        </style>
 
         <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 lg:gap-6 pb-8 -mx-6 px-6 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12 hide-scrollbar">
           {SETS.map((set, index) => (

@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { Leaf, Coffee, Plant, ShoppingBag } from '@phosphor-icons/react';
 import { useCart } from '../context/CartContext';
 
@@ -89,7 +89,7 @@ function TeaCard({ tea, index }) {
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.8, delay: index * 0.1, ease: LUXURY_EASE }}
       className="
-        group relative flex flex-col w-full h-[550px]
+        group relative flex flex-col w-full min-h-[440px] sm:h-[550px]
         bg-[#1b231d] rounded-2xl
         border border-[var(--color-dorado)]/20
         hover:border-[var(--color-dorado)]/50
@@ -148,36 +148,35 @@ function TeaCard({ tea, index }) {
 
 const HERB_COLORS = ['#8a9a5b', '#b5a642', '#6b705c', '#506e55', '#a3b18a'];
 
-function FallingHerbs() {
-  const particles = Array.from({ length: 45 }).map((_, i) => ({
+const FALLING_PARTICLES = Array.from({ length: 45 }).map((_, i) => ({
+  id: i,
+  x: Math.random() * 100,
+  delay: Math.random() * 15,
+  duration: Math.random() * 8 + 7,
+  rotation: Math.random() * 360,
+  scale: Math.random() * 0.6 + 0.4,
+  color: HERB_COLORS[Math.floor(Math.random() * HERB_COLORS.length)],
+  type: Math.random() > 0.5 ? 'fill' : 'duotone',
+}));
+
+const PILE_LEAVES = Array.from({ length: 150 }).map((_, i) => {
+  const xOffset = (Math.random() + Math.random() + Math.random() - 1.5) * 40;
+  const heightLimit = Math.max(0, 50 - Math.abs(xOffset) * 1.2);
+  return {
     id: i,
-    x: Math.random() * 100,
-    delay: Math.random() * 15,
-    duration: Math.random() * 8 + 7,
+    x: 50 + xOffset,
+    bottom: Math.random() * heightLimit - 15,
     rotation: Math.random() * 360,
-    scale: Math.random() * 0.6 + 0.4,
+    scale: Math.random() * 0.8 + 0.5,
     color: HERB_COLORS[Math.floor(Math.random() * HERB_COLORS.length)],
-    type: Math.random() > 0.5 ? 'fill' : 'duotone'
-  }));
+  };
+});
 
-  const pileLeaves = Array.from({ length: 150 }).map((_, i) => {
-    // Normal distribution approximation for a natural mound
-    const xOffset = (Math.random() + Math.random() + Math.random() - 1.5) * 40; // -60 to +60
-    const heightLimit = Math.max(0, 50 - Math.abs(xOffset) * 1.2); 
-    return {
-      id: i,
-      x: 50 + xOffset, // Centered at 50%
-      bottom: Math.random() * heightLimit - 15,
-      rotation: Math.random() * 360,
-      scale: Math.random() * 0.8 + 0.5,
-      color: HERB_COLORS[Math.floor(Math.random() * HERB_COLORS.length)]
-    };
-  });
-
+function FallingHerbs() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
       {/* Falling Particles */}
-      {particles.map((p) => (
+      {FALLING_PARTICLES.map((p) => (
         <motion.div
           key={`particle-${p.id}`}
           className="absolute top-[-5%]"
@@ -208,7 +207,7 @@ function FallingHerbs() {
         {/* Glow behind the pile */}
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[40px] bg-[#8a9a5b]/10 blur-[30px]" />
         
-        {pileLeaves.map((p) => (
+        {PILE_LEAVES.map((p) => (
           <div
             key={`pile-${p.id}`}
             className="absolute"
@@ -230,7 +229,7 @@ function FallingHerbs() {
 
 export default function TeaCollection() {
   return (
-    <section className="relative py-24 lg:py-32 bg-[#121814] overflow-hidden" id="tisanas">
+    <section className="relative py-20 sm:py-28 lg:py-32 bg-[#121814] overflow-hidden" id="tisanas">
       <FallingHerbs />
       
       {/* Golden Frame */}
