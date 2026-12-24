@@ -9,7 +9,7 @@ import Footer from './Footer';
 import BotanicalAIChatbot from './BotanicalAIChatbot';
 import { scrollToElement, scrollToTop } from '../utils/scrollController';
 
-const ALLOWED_SECTION_IDS = new Set(['colecciones', 'rituales', 'esencia', 'tisanas']);
+const ALLOWED_SECTION_IDS = new Set(['colecciones', 'rituales', 'esencia', 'tisanas', 'temporada']);
 
 /**
  * Layout — Main application wrapper

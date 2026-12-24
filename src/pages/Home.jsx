@@ -3,7 +3,7 @@ import BrandValues from '../components/BrandValues';
 import EsotericServices from '../components/EsotericServices';
 import OurEssence from '../components/OurEssence';
 import ProductGrid from '../components/ProductGrid';
-import TeaCollection from '../components/TeaCollection';
+import SeasonalChristmasSoaps from '../components/SeasonalChristmasSoaps';
 import Testimonials from '../components/Testimonials';
 import FAQ from '../components/FAQ';
 import Newsletter from '../components/Newsletter';
@@ -20,7 +20,7 @@ export default function Home() {
       <EsotericServices />
       <OurEssence />
       <ProductGrid />
-      <TeaCollection />
+      <SeasonalChristmasSoaps />
       <Testimonials />
       <FAQ />
       <Newsletter />
